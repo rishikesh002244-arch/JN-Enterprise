@@ -1,0 +1,125 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+@import "tailwindcss";
+@config "../tailwind.config.js";
+
+@theme {
+  --font-sans: "Inter", sans-serif;
+  --font-serif: "Inter", sans-serif;
+  --color-primary-retail: #F6F4F2;
+  --color-secondary-retail: #425664;
+  --color-accent-retail: #C6AD8F;
+}
+
+:root {
+  --bg-primary: #F6F4F2; /* Bone */
+  --bg-card: #FFFFFF;
+  --text-primary: #425664; /* Slate Blue */
+  --text-muted: rgba(66, 86, 100, 0.4);
+  --border-primary: rgba(66, 86, 100, 0.1);
+  --accent-gold: #C6AD8F;
+}
+
+.dark {
+  --bg-primary: #1A1C1E; /* Deep Charcoal */
+  --bg-card: #25282B;
+  --text-primary: #F6F4F2; /* Bone White */
+  --text-muted: rgba(246, 244, 242, 0.4);
+  --border-primary: rgba(246, 244, 242, 0.1);
+}
+
+@layer base {
+  body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    @apply antialiased font-sans transition-colors duration-500;
+  }
+}
+
+/* Custom Scrollbar for Architectural Feel */
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scrollbar-thin::-webkit-scrollbar {
+  width: 2px;
+}
+.scrollbar-thin::-webkit-scrollbar-track {
+  background: transparent;
+}
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background: var(--text-primary);
+}
+
+/* Global Transition Protocol */
+button, a, input, select {
+  @apply transition-all duration-200 ease-in-out;
+}
+
+/* Global UI Overhaul v4.0 - Strict 0px Audit */
+input, select, button, div, section, main, header, footer, aside, span, label, textarea {
+  border-radius: 0px !important;
+}
+
+/* Floating Elevation System */
+.floating-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-primary);
+  @apply shadow-floating transition-all duration-300;
+}
+
+.floating-card:hover {
+  border-color: var(--accent-gold);
+  @apply shadow-xl;
+}
+
+/* Skeleton Shimmer Protocol v4.0 */
+@keyframes shimmer {
+  0% { background-position: -1000px 0; }
+  100% { background-position: 1000px 0; }
+}
+
+.skeleton {
+  background: linear-gradient(90deg, 
+    var(--border-primary) 25%, 
+    rgba(198, 173, 143, 0.05) 50%, 
+    var(--border-primary) 75%
+  );
+  background-size: 1000px 100%;
+  animation: shimmer 2s infinite linear;
+}
+
+/* Glassmorphism Protocol */
+.glass-panel {
+  background-color: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border-primary);
+  @apply shadow-glass;
+}
+
+.dark .glass-panel {
+  background-color: rgba(0, 0, 0, 0.2);
+}
+
+/* Luxury Input Field Adjustments */
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type="number"] {
+  -moz-appearance: textfield;
+}
+
+@layer utilities {
+  .text-curator {
+    @apply tracking-widest-xl font-black uppercase;
+  }
+  .border-curator {
+    border: 1px solid var(--border-primary);
+  }
+}
